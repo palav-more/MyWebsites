@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vibe Shift Studio – Shift your vibe, rule the stage. Professional dance training for all age groups in Mumbai. Hip Hop, Bollywood, Contemporary, Salsa, and more.">
+<meta name="keywords" content="dance studio, dance classes, hip hop, bollywood dance, contemporary, salsa, Mumbai, dance academy">
+<title>Vibe Shift Studio | Own The Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050507;
+    --charcoal: #0e0e14;
+    --deep: #13131c;
+    --card: #1a1a26;
+    --purple: #6b21d4;
+    --violet: #8b3cf7;
+    --neon: #c084fc;
+    --pink: #f472b6;
+    --cyan: #22d3ee;
+    --gold: #fbbf24;
+    --white: #f5f3ff;
+    --muted: #9994bb;
+    --glass: rgba(107, 33, 212, 0.08);
+    --glass-border: rgba(139, 60, 247, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor { position: fixed; width: 12px; height: 12px; background: var(--neon); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%,-50%); transition: transform .1s, background .2s; mix-blend-mode: difference; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid var(--violet); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%); transition: all .18s ease; }
+  body:hover .cursor-ring { opacity: 1; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 1.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+  }
+  nav.scrolled {
+    background: rgba(5,5,7,0.85);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .nav-logo span { color: var(--neon); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    transition: color .2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1.5px; background: var(--neon);
+    transition: width .25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--violet));
+    color: var(--white); border: none; border-radius: 2px;
+    padding: .55rem 1.4rem; font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; cursor: none; text-decoration: none;
+    transition: box-shadow .25s, transform .2s;
+    box-shadow: 0 0 0 rgba(139,60,247,0);
+  }
+  .nav-cta:hover { box-shadow: 0 0 24px rgba(139,60,247,.55); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: .3s; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 40%, rgba(107,33,212,.55) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(244,114,182,.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(34,211,238,.12) 0%, transparent 60%),
+      linear-gradient(rgba(5,5,7,.72), rgba(5,5,7,.72)),
+      url('https://images.unsplash.com/photo-1547153760-18fc86324498?w=1600') center/cover no-repeat;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(139,60,247,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,60,247,.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift { 0% { transform: translateY(0); } 100% { transform: translateY(80px); } }
+
+  .hero-shapes {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .shape {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: .35;
+    animation: floatShape 8s ease-in-out infinite;
+  }
+  .shape-1 { width: 500px; height: 500px; background: var(--purple); top: -100px; right: -100px; animation-delay: 0s; }
+  .shape-2 { width: 300px; height: 300px; background: var(--pink); bottom: 50px; left: -80px; animation-delay: -3s; }
+  .shape-3 { width: 200px; height: 200px; background: var(--cyan); bottom: 100px; right: 200px; animation-delay: -5s; }
+  @keyframes floatShape {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    padding: 2rem 1.5rem; max-width: 960px;
+    animation: heroReveal .9s ease forwards;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 100px; padding: .4rem 1rem;
+    font-size: .75rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--neon);
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--neon); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(192,132,252,.5); } 50% { box-shadow: 0 0 0 6px rgba(192,132,252,0); } }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: .92; letter-spacing: .02em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #fff 0%, var(--neon) 50%, var(--pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--muted); font-weight: 300; letter-spacing: .03em;
+    max-width: 540px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+    color: var(--white); text-decoration: none;
+    padding: .9rem 2.2rem; border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    border: none; cursor: none;
+    transition: box-shadow .3s, transform .2s;
+    box-shadow: 0 4px 30px rgba(107,33,212,.4);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(107,33,212,.6); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: transparent;
+    border: 1.5px solid var(--glass-border); color: var(--white);
+    text-decoration: none; padding: .9rem 2.2rem; border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    cursor: none; transition: border-color .25s, background .25s, box-shadow .25s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-outline:hover { border-color: var(--neon); background: rgba(192,132,252,.08); box-shadow: 0 0 20px rgba(192,132,252,.2); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 4rem; padding-top: 3rem;
+    border-top: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; line-height: 1; letter-spacing: .05em;
+    background: linear-gradient(135deg, var(--white), var(--neon));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-size: .75rem; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; margin-top: .2rem; }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: var(--muted); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator::after {
+    content: ''; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--neon), transparent);
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 1.5rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--neon);
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1.5px; background: var(--neon); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: .04em; line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: normal; color: var(--neon); }
+
+  /* ABOUT */
+  #about { background: var(--charcoal); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    position: relative; aspect-ratio: 3/4; border-radius: 4px; overflow: hidden;
+  }
+  .about-visual-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 60% 30%, rgba(139,60,247,.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(244,114,182,.3) 0%, transparent 50%),
+      var(--deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-dance-icon {
+    font-size: 10rem; opacity: .15; user-select: none;
+    animation: floatShape 6s ease-in-out infinite;
+  }
+  .about-overlay {
+    position: absolute; inset: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+  }
+  .about-badge {
+    position: absolute; bottom: 2rem; left: 2rem;
+    background: rgba(5,5,7,.85); backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--neon), var(--pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .about-badge-text { font-size: .8rem; color: var(--muted); letter-spacing: .1em; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .feat {
+    display: flex; align-items: flex-start; gap: .75rem;
+    padding: 1rem; background: var(--glass);
+    border: 1px solid var(--glass-border); border-radius: 4px;
+    transition: border-color .25s;
+  }
+  .feat:hover { border-color: var(--neon); }
+  .feat-icon { font-size: 1.3rem; margin-top: .1rem; }
+  .feat-text { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+  .feat-text strong { color: var(--white); display: block; margin-bottom: .2rem; font-weight: 600; }
+
+  /* DANCE FORMS */
+  #danceforms { background: var(--black); }
+  .dance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem; margin-top: 3rem;
+  }
+  .dance-card {
+    background: var(--card); border: 1px solid var(--glass-border);
+    border-radius: 4px; padding: 2rem 1.5rem;
+    text-align: center; cursor: none;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .dance-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(107,33,212,.15), rgba(244,114,182,.08));
+    opacity: 0; transition: opacity .3s;
+  }
+  .dance-card:hover { transform: translateY(-6px); border-color: var(--violet); box-shadow: 0 12px 40px rgba(107,33,212,.25); }
+  .dance-card:hover::before { opacity: 1; }
+  .dance-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .dance-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: .4rem;
+    position: relative;
+  }
+  .dance-desc { font-size: .8rem; color: var(--muted); line-height: 1.5; position: relative; }
+
+  /* PRICING */
+  #pricing { background: var(--charcoal); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .pricing-card {
+    background: var(--card); border: 1px solid var(--glass-border);
+    border-radius: 4px; padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .pricing-card:hover { transform: translateY(-8px); }
+  .pricing-card.popular {
+    border-color: var(--violet);
+    box-shadow: 0 0 50px rgba(139,60,247,.2);
+  }
+  .pricing-card.popular::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(107,33,212,.1), transparent);
+  }
+  .popular-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: var(--white); font-size: .7rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: .3rem .8rem; border-radius: 100px;
+  }
+  .plan-name {
+    font-size: .8rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--neon); margin-bottom: .8rem;
+  }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;
+    line-height: 1; letter-spacing: .04em; margin-bottom: .3rem;
+  }
+  .plan-price span { font-family: 'Barlow', sans-serif; font-size: 1.5rem; font-weight: 300; }
+  .plan-period { font-size: .8rem; color: var(--muted); margin-bottom: 1.8rem; }
+  .plan-features { list-style: none; margin-bottom: 2rem; }
+  .plan-features li {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .88rem; color: var(--muted); padding: .6rem 0;
+    border-bottom: 1px solid rgba(139,60,247,.1);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features li::before { content: '✦'; color: var(--neon); font-size: .6rem; }
+
+  /* TIMINGS */
+  #timings { background: var(--black); }
+  .timings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .timing-card {
+    background: var(--card); border: 1px solid var(--glass-border);
+    border-radius: 4px; padding: 2rem;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .timing-card:hover { border-color: var(--neon); box-shadow: 0 0 30px rgba(192,132,252,.1); }
+  .timing-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .timing-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: .5rem; color: var(--white);
+  }
+  .timing-time { font-size: .9rem; color: var(--neon); font-weight: 600; margin-bottom: .8rem; }
+  .timing-days { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* GALLERY */
+  #gallery { background: var(--charcoal); }
+  .gallery-masonry {
+    columns: 3; gap: 1rem; margin-top: 3rem;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 1rem;
+    position: relative; overflow: hidden; border-radius: 4px;
+    border: 1px solid var(--glass-border);
+    cursor: none;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-thumb {
+    width: 100%; display: block;
+    background: var(--card); aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .gallery-item:nth-child(2n) .gallery-thumb { aspect-ratio: 3/4; }
+  .gallery-item:nth-child(3n) .gallery-thumb { aspect-ratio: 16/9; }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .gallery-item:hover .gallery-thumb img { transform: scale(1.06); }
+  .gallery-thumb-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; opacity: .4;
+    transition: opacity .3s, transform .4s;
+    position: relative; overflow: hidden;
+  }
+  .gallery-thumb-inner::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--deep);
+  }
+  .g1 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 60% 40%, rgba(107,33,212,.7), var(--deep)); }
+  .g2 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 40% 60%, rgba(244,114,182,.5), var(--deep)); }
+  .g3 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 50% 50%, rgba(34,211,238,.4), var(--deep)); }
+  .g4 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 70% 30%, rgba(251,191,36,.3), var(--deep)); }
+  .g5 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 30% 70%, rgba(139,60,247,.6), var(--deep)); }
+  .g6 .gallery-thumb-inner::before { background: radial-gradient(ellipse at 60% 60%, rgba(244,114,182,.4), rgba(107,33,212,.4), var(--deep)); }
+  .gallery-item:hover .gallery-thumb-inner { transform: scale(1.06); opacity: .7; }
+  .gallery-emoji { position: relative; z-index: 1; font-size: 3.5rem; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,7,.9) 0%, transparent 50%);
+    opacity: 0; transition: opacity .3s;
+    display: flex; align-items: flex-end; padding: 1.2rem;
+  }
+  .gallery-caption { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* CONTACT */
+  #contact { background: var(--charcoal); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 3rem; }
+  .contact-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid rgba(139,60,247,.1);
+  }
+  .contact-item:last-of-type { border-bottom: none; }
+  .contact-icon { font-size: 1.2rem; margin-top: .1rem; }
+  .contact-detail strong { display: block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); margin-bottom: .2rem; }
+  .contact-detail a, .contact-detail p { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .contact-detail a:hover { color: var(--white); }
+  .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+  .social-btn {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.2rem;
+    border: 1.5px solid var(--glass-border); border-radius: 2px;
+    color: var(--muted); text-decoration: none;
+    font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    transition: border-color .2s, color .2s, box-shadow .2s;
+    cursor: none;
+  }
+  .social-btn:hover { border-color: var(--neon); color: var(--neon); box-shadow: 0 0 15px rgba(192,132,252,.15); }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: #25d366; color: #fff;
+    padding: .75rem 1.5rem; border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; margin-top: 1.5rem; cursor: none;
+    transition: box-shadow .25s, transform .2s;
+  }
+  .whatsapp-btn:hover { box-shadow: 0 4px 20px rgba(37,211,102,.4); transform: translateY(-2px); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .5rem; }
+  .form-group label { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--card); border: 1px solid var(--glass-border);
+    border-radius: 2px; padding: .8rem 1rem;
+    color: var(--white); font-family: 'Barlow', sans-serif; font-size: .9rem;
+    transition: border-color .2s, box-shadow .2s; outline: none;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,60,247,.15);
+  }
+  .form-group textarea { min-height: 120px; }
+
+  .map-embed { margin-top: 1.5rem; border-radius: 4px; overflow: hidden; border: 1px solid var(--glass-border); }
+  .map-placeholder {
+    height: 200px; background: var(--card);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .5rem; color: var(--muted); font-size: .85rem;
+  }
+  .map-placeholder span { font-size: 2rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 1.5rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+  .footer-brand-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--white); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .6rem; }
+  .footer-col ul a { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--neon); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 3rem auto 0;
+    padding-top: 2rem; border-top: 1px solid var(--glass-border);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: .8rem; color: var(--muted); }
+  .footer-copy span { color: var(--neon); }
+  .footer-social { display: flex; gap: .8rem; }
+  .footer-social a {
+    width: 36px; height: 36px; border: 1px solid var(--glass-border);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none; transition: border-color .2s, background .2s;
+    cursor: none;
+  }
+  .footer-social a:hover { border-color: var(--neon); background: rgba(192,132,252,.08); }
+
+  /* REVEAL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(5,5,7,.97); backdrop-filter: blur(20px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem; transform: translateX(100%); transition: transform .4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: .08em; color: var(--white);
+    text-decoration: none; transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--neon); }
+  .menu-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; cursor: none; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 2px; margin: 1rem 0 2rem;
+    background: linear-gradient(to right, var(--purple), var(--pink));
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { columns: 2; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-masonry { columns: 1; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .timings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="menu-close" id="menuClose">✕</span>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#danceforms" onclick="closeMobile()">Classes</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#timings" onclick="closeMobile()">Schedule</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Vibe<span>Shift</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#danceforms">Classes</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#timings">Schedule</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Trial</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Now Enrolling — Batches Open</div>
+    <h1 class="hero-title">Shift Your Vibe.<br>Rule The Stage.</h1>
+    <p class="hero-sub">Step in. Shift gears. Become the dancer you were always meant to be — at Mumbai's most electrifying dance studio.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary"><span>✦ Join Now</span></a>
+      <a href="#contact" class="btn-outline">Book Free Trial →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Students Trained</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Dance Styles</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years of Legacy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Competitions Won</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-visual-bg" style="background:none;">
+          <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=800" alt="Dance class at Vibe Shift Studio" style="width:100%;height:100%;object-fit:cover;opacity:0.85;border-radius:4px;">
+        </div>
+        <div class="about-overlay"></div>
+        <div class="about-badge">
+          <div class="about-badge-num">8+</div>
+          <div class="about-badge-text">Years of Excellence</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label reveal">Our Story</div>
+        <h2 class="section-title reveal reveal-delay-1">Where <em>Passion</em> Meets Perfection</h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2" style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem;">
+          Vibe Shift Studio was born from a singular belief — that dance is not just movement, it's an expression of the soul. Founded by nationally acclaimed choreographers, our studio has grown into one of the most celebrated dance academies in the city.
+        </p>
+        <p class="reveal reveal-delay-3" style="color:var(--muted);line-height:1.8;font-size:.95rem;">
+          From absolute beginners to competitive performers, every student walks our floors to discover their rhythm, build unshakable confidence, and reach the stage they've always dreamed of.
+        </p>
+        <div class="about-features">
+          <div class="feat reveal reveal-delay-1">
+            <span class="feat-icon">🏆</span>
+            <div class="feat-text"><strong>Expert Instructors</strong>Trained by national & international choreographers</div>
+          </div>
+          <div class="feat reveal reveal-delay-2">
+            <span class="feat-icon">🎭</span>
+            <div class="feat-text"><strong>Performance Training</strong>Stage craft, expression & spotlight skills</div>
+          </div>
+          <div class="feat reveal reveal-delay-3">
+            <span class="feat-icon">💪</span>
+            <div class="feat-text"><strong>Fitness & Wellness</strong>Dance-based cardio & body conditioning</div>
+          </div>
+          <div class="feat reveal reveal-delay-4">
+            <span class="feat-icon">🥇</span>
+            <div class="feat-text"><strong>Competition Prep</strong>Intensive training for championships</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DANCE FORMS -->
+<section id="danceforms">
+  <div class="container">
+    <div class="section-label reveal">Our Curriculum</div>
+    <h2 class="section-title reveal reveal-delay-1">Dance Forms We <em>Teach</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="dance-grid">
+      <div class="dance-card reveal reveal-delay-1">
+        <span class="dance-emoji">🎤</span>
+        <div class="dance-name">Hip Hop</div>
+        <div class="dance-desc">Street style, breaking, popping and locking with authentic urban flavour.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-2">
+        <span class="dance-emoji">🎬</span>
+        <div class="dance-name">Bollywood</div>
+        <div class="dance-desc">Filmy glam meets classical grace — the ultimate crowd-pleaser style.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-3">
+        <span class="dance-emoji">🩰</span>
+        <div class="dance-name">Contemporary</div>
+        <div class="dance-desc">Fluid, expressive movement that blends modern and classical techniques.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-4">
+        <span class="dance-emoji">🌹</span>
+        <div class="dance-name">Salsa</div>
+        <div class="dance-desc">Latin fire and passion — solo and partner formats available.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-1">
+        <span class="dance-emoji">🪷</span>
+        <div class="dance-name">Classical</div>
+        <div class="dance-desc">Bharatanatyam, Kathak and Odissi — the roots of Indian artistic tradition.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-2">
+        <span class="dance-emoji">🎷</span>
+        <div class="dance-name">Jazz</div>
+        <div class="dance-desc">Syncopated rhythms, sharp isolations and infectious stage energy.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-3">
+        <span class="dance-emoji">⚡</span>
+        <div class="dance-name">Freestyle</div>
+        <div class="dance-desc">No rules, all expression — find and amplify your unique movement voice.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-4">
+        <span class="dance-emoji">🌀</span>
+        <div class="dance-name">Breaking (B-Boying)</div>
+        <div class="dance-desc">Windmills, freezes and power moves for the fearless breaker in you.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-1">
+        <span class="dance-emoji">🔥</span>
+        <div class="dance-name">Zumba</div>
+        <div class="dance-desc">High-energy Latin-inspired cardio fitness party disguised as a dance class.</div>
+      </div>
+      <div class="dance-card reveal reveal-delay-2">
+        <span class="dance-emoji">👧</span>
+        <div class="dance-name">Kids Dance Classes</div>
+        <div class="dance-desc">Age-appropriate, fun-first approach for tiny dancers aged 4–12 years.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label reveal">Membership Plans</div>
+    <h2 class="section-title reveal reveal-delay-1">Simple, <em>Transparent</em> Pricing</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="reveal reveal-delay-2" style="color:var(--muted);margin-bottom:0;max-width:500px;font-size:.9rem;">No hidden fees, no long-term lock-ins. Just dance.</p>
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card reveal reveal-delay-1">
+        <div class="plan-name">Starter Plan</div>
+        <div class="plan-price">₹<span>1,499</span></div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>3 Classes per Week</li>
+          <li>Beginner Friendly Batches</li>
+          <li>Access to Practice Floor</li>
+          <li>Monthly Progress Review</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;">Get Started</a>
+      </div>
+      <!-- Pro -->
+      <div class="pricing-card popular reveal reveal-delay-2">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Pro Plan</div>
+        <div class="plan-price">₹<span>2,499</span></div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>Unlimited Weekly Classes</li>
+          <li>Performance Training Sessions</li>
+          <li>Competition Exposure</li>
+          <li>Video Feedback & Critique</li>
+          <li>Priority Batch Enrollment</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:block;text-align:center;"><span>Join Pro</span></a>
+      </div>
+      <!-- Elite -->
+      <div class="pricing-card reveal reveal-delay-3">
+        <div class="plan-name">Elite Plan</div>
+        <div class="plan-price">₹<span>4,999</span></div>
+        <div class="plan-period">per month</div>
+        <ul class="plan-features">
+          <li>Personal Mentoring Sessions</li>
+          <li>Competition Preparation</li>
+          <li>Unlimited Access — All Styles</li>
+          <li>Choreography Support</li>
+          <li>Costume & Stage Assistance</li>
+          <li>Masterclass Access</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block;text-align:center;">Go Elite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section id="timings">
+  <div class="container">
+    <div class="section-label reveal">Class Schedule</div>
+    <h2 class="section-title reveal reveal-delay-1">Find Your <em>Perfect</em> Batch</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="timings-grid">
+      <div class="timing-card reveal reveal-delay-1">
+        <div class="timing-icon">🌅</div>
+        <div class="timing-name">Morning Batch</div>
+        <div class="timing-time">6:00 AM – 9:00 AM</div>
+        <div class="timing-days">Monday to Saturday<br>All skill levels welcome<br>Includes Zumba & Fitness Dance</div>
+      </div>
+      <div class="timing-card reveal reveal-delay-2">
+        <div class="timing-icon">🌆</div>
+        <div class="timing-name">Evening Batch</div>
+        <div class="timing-time">5:00 PM – 9:00 PM</div>
+        <div class="timing-days">Monday to Friday<br>Hip Hop · Bollywood · Salsa<br>Contemporary · Jazz · Breaking</div>
+      </div>
+      <div class="timing-card reveal reveal-delay-3">
+        <div class="timing-icon">🎉</div>
+        <div class="timing-name">Weekend Batch</div>
+        <div class="timing-time">9:00 AM – 6:00 PM</div>
+        <div class="timing-days">Saturday & Sunday<br>Intensive workshops<br>Guest choreographer sessions</div>
+      </div>
+      <div class="timing-card reveal reveal-delay-4">
+        <div class="timing-icon">🧒</div>
+        <div class="timing-name">Kids Batch</div>
+        <div class="timing-time">4:00 PM – 6:00 PM</div>
+        <div class="timing-days">Monday · Wednesday · Friday<br>Ages 4–12 years<br>Fun-first, confidence building</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-label reveal">Our Moments</div>
+    <h2 class="section-title reveal reveal-delay-1">The Stage <em>Awaits</em> You</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="gallery-masonry reveal">
+      <div class="gallery-item g1">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=1600" alt="Annual Showcase" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Annual Showcase 2024</span></div>
+      </div>
+      <div class="gallery-item g2">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=800" alt="Bollywood Night" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Bollywood Night</span></div>
+      </div>
+      <div class="gallery-item g3">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=800" alt="Contemporary Workshop" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Contemporary Workshop</span></div>
+      </div>
+      <div class="gallery-item g4">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="Battle Royale" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Battle Royale 2024</span></div>
+      </div>
+      <div class="gallery-item g5">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=800" alt="Kids Recital" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Kids Recital</span></div>
+      </div>
+      <div class="gallery-item g6">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800" alt="Hip Hop Cypher" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Hip Hop Cypher</span></div>
+      </div>
+      <div class="gallery-item g1">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=800" alt="National Championship" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">National Championship</span></div>
+      </div>
+      <div class="gallery-item g3">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=800" alt="Salsa Night" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Salsa Night</span></div>
+      </div>
+      <div class="gallery-item g2">
+        <div class="gallery-thumb"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="Classical Evening" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Classical Evening</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal reveal-delay-1">Start Your <em>Journey</em> Today</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="contact-grid">
+      <div>
+        <h3 class="reveal">Studio Information</h3>
+        <div class="contact-item reveal reveal-delay-1">
+          <span class="contact-icon">📞</span>
+          <div class="contact-detail">
+            <strong>Phone</strong>
+            <a href="tel:+919082757896">+91 9082757896</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <span class="contact-icon">✉️</span>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <a href="mailto:hello@vibeshift.in">hello@vibeshift.in</a>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <span class="contact-icon">📍</span>
+          <div class="contact-detail">
+            <strong>Address</strong>
+            <p>2nd Floor, Rhythm Plaza, SV Road,<br>Andheri West, Mumbai – 400058</p>
+          </div>
+        </div>
+        <a href="https://wa.me/919082757896" target="_blank" class="whatsapp-btn reveal">
+          💬 Chat on WhatsApp
+        </a>
+        <div class="social-links reveal">
+          <a href="#" class="social-btn">📸 Instagram</a>
+          <a href="#" class="social-btn">▶ YouTube</a>
+        </div>
+        <div class="map-embed reveal" style="margin-top:2rem;">
+          <div class="map-placeholder">
+            <span>🗺️</span>
+            <span>Andheri West, Mumbai</span>
+            <small style="color:var(--muted);font-size:.75rem;">Replace with your Google Maps embed</small>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="reveal" style="margin-bottom:1.5rem;">Send Us a Message</h3>
+        <form class="contact-form reveal" onsubmit="handleForm(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Aarav Sharma" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Dance Style Interested In</label>
+            <select>
+              <option value="">Select a dance style...</option>
+              <option>Hip Hop</option>
+              <option>Bollywood</option>
+              <option>Contemporary</option>
+              <option>Salsa</option>
+              <option>Classical</option>
+              <option>Jazz</option>
+              <option>Freestyle</option>
+              <option>Breaking (B-Boying)</option>
+              <option>Zumba</option>
+              <option>Kids Dance Classes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about yourself or ask anything…"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="align-self:flex-start;border:none;">
+            <span>✦ Send Message</span>
+          </button>
+          <div id="formSuccess" style="display:none;color:var(--neon);font-size:.9rem;margin-top:.5rem;">✓ Message sent! We'll get back to you within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#hero" class="nav-logo" style="font-size:2rem;">Vibe<span>Shift</span>Studio</a>
+      <p class="footer-brand-desc">Mumbai's most energetic dance academy. Where every beat becomes a story and every stage becomes home.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#danceforms">Dance Forms</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#timings">Class Schedule</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Dance Styles</h4>
+      <ul>
+        <li><a href="#danceforms">Hip Hop</a></li>
+        <li><a href="#danceforms">Bollywood</a></li>
+        <li><a href="#danceforms">Contemporary</a></li>
+        <li><a href="#danceforms">Salsa</a></li>
+        <li><a href="#danceforms">Classical</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@vibeshift.in">hello@vibeshift.in</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="https://wa.me/919876543210">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>Vibe Shift Studio</span>. All rights reserved. Crafted with ❤️ in Mumbai.</div>
+    <div class="footer-social">
+      <a href="#" title="Instagram">📸</a>
+      <a href="#" title="YouTube">▶</a>
+      <a href="#" title="WhatsApp">💬</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) *.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  const cls = document.getElementById('menuClose');
+  ham.addEventListener('click', () => mob.classList.add('open'));
+  cls.addEventListener('click', () => mob.classList.remove('open'));
+  function closeMobile() { mob.classList.remove('open'); }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+  }
+
+  // Testimonials infinite scroll reset
+  const inner = document.getElementById('testiInner');
+  inner.addEventListener('animationiteration', () => {});
+</script>
+</body>
+</html>
